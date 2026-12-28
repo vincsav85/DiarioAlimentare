@@ -23,6 +23,11 @@ formDati.addEventListener("submit", function (e){
     const schedaGiornata={data: data, petto: petto, vita: vita, fianchi: fianchi, bicipite: bicipite, coscia: coscia};
     misure.push(schedaGiornata);
 
+    misure.sort(function(a, b){
+        return a.data.localeCompare(b.data);
+    });
+    
+
     aggiornaTabella();
     salvaMisure();
 
