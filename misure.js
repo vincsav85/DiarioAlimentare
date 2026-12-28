@@ -6,27 +6,27 @@
 
 
 
-const misure= JSON.parse(localStorage.getItem("tabella-misure")) || []; 
+const misure = JSON.parse(localStorage.getItem("tabella-misure")) || [];
 
-const formDati=document.getElementById("inserimento");
+const formDati = document.getElementById("inserimento");
 
-formDati.addEventListener("submit", function (e){
+formDati.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const data=document.getElementById("data").value;
-    const petto=Number(document.getElementById("petto").value);
-    const vita=Number(document.getElementById("vita").value);
-    const fianchi=Number(document.getElementById("fianchi").value);
-    const bicipite=Number(document.getElementById("bicipite").value);
-    const coscia=Number(document.getElementById("coscia").value);
-    
-    const schedaGiornata={data: data, petto: petto, vita: vita, fianchi: fianchi, bicipite: bicipite, coscia: coscia};
+    const data = document.getElementById("data").value;
+    const petto = Number(document.getElementById("petto").value);
+    const vita = Number(document.getElementById("vita").value);
+    const fianchi = Number(document.getElementById("fianchi").value);
+    const bicipite = Number(document.getElementById("bicipite").value);
+    const coscia = Number(document.getElementById("coscia").value);
+
+    const schedaGiornata = { data: data, petto: petto, vita: vita, fianchi: fianchi, bicipite: bicipite, coscia: coscia };
     misure.push(schedaGiornata);
 
-    misure.sort(function(a, b){
+    misure.sort(function (a, b) {
         return a.data.localeCompare(b.data);
     });
-    
+
 
     aggiornaTabella();
     salvaMisure();
@@ -34,44 +34,63 @@ formDati.addEventListener("submit", function (e){
 })
 
 
-const tabella=document.getElementById("giorno-misura");
+const tabella = document.getElementById("giorno-misura");
 
-function aggiornaTabella(){
-    tabella.innerHTML= "";
+function aggiornaTabella() {
+    tabella.innerHTML = "";
 
-    misure.forEach(function (misura){
-        const riga=document.createElement("tr");
+    misure.forEach(function (misura, indice) {
+        const riga = document.createElement("tr");
 
-        const cellaData=document.createElement("td");
-        cellaData.textContent= misura.data;
+        const cellaData = document.createElement("td");
+        cellaData.textContent = misura.data;
         riga.append(cellaData);
 
-        const cellaPetto=document.createElement("td");
-        cellaPetto.textContent= misura.petto;
+        const cellaPetto = document.createElement("td");
+        cellaPetto.textContent = misura.petto;
         riga.append(cellaPetto);
-         
-        const cellaVita=document.createElement("td");
-        cellaVita.textContent= misura.vita;
+
+        const cellaVita = document.createElement("td");
+        cellaVita.textContent = misura.vita;
         riga.append(cellaVita);
-        
-        const cellaFianchi=document.createElement("td");
-        cellaFianchi.textContent= misura.fianchi;
+
+        const cellaFianchi = document.createElement("td");
+        cellaFianchi.textContent = misura.fianchi;
         riga.append(cellaFianchi);
 
-        const cellaBicipite=document.createElement("td");
-        cellaBicipite.textContent= misura.bicipite;
+        const cellaBicipite = document.createElement("td");
+        cellaBicipite.textContent = misura.bicipite;
         riga.append(cellaBicipite);
 
-        const cellaCoscia=document.createElement("td");
-        cellaCoscia.textContent= misura.coscia;
+        const cellaCoscia = document.createElement("td");
+        cellaCoscia.textContent = misura.coscia;
         riga.append(cellaCoscia);
 
+        const cellaElimina = document.createElement("td");
+        const bottoneElimina = document.createElement("button");
+        bottoneElimina.textContent = "Elimina";
+        riga.append(cellaElimina)
+
+
+        cellaElimina.append(bottoneElimina);
+
+        bottoneElimina.addEventListener("click", function () {
+            misure.splice(indice, 1);
+
+            aggiornaTabella();
+            salvaMisure();
+        })
+
         tabella.append(riga);
+
+
+
+
     })
 }
 
 
-function salvaMisure(){
+function salvaMisure() {
     localStorage.setItem("tabella-misure", JSON.stringify(misure))
 }
 
