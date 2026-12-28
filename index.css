@@ -201,3 +201,51 @@ dialog::backdrop {
     max-width: 800px;
     margin: 20px auto;
 }
+
+
+/* SPAZIO DELLA PAGINA MISURE */
+
+
+/* Spazio per la parte superiore */
+
+.parte-superiore-misure{
+    display:flex;
+}
+
+.inserimento{
+    flex:1;
+}
+
+.indicazioni{
+    flex:1;
+}
+
+.inserimento-misure{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:10px;
+    padding:10px;
+    align-items: center;
+}
+
+.inserimento-misure input{
+    padding: 10px;
+    border:1px solid var(--bordi);
+    border-radius: 10px;
+}
+
+.inserisci-misura{
+    background: none;
+    border: 1px solid var(--bordi);
+    border-radius: 10px;
+    padding: 10px;
+
+}
+
+.salva-misure {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+/* Spazio per la tabella */
