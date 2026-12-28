@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario Alimentare</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4" defer></script>
+    <script src="diario.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Anamnesi e dati</h1>
+    </header>
+    <div class="schermata-principale" id="schermata-principale">
+
+        <div class="parte-superiore" id="parte-superiore">
+            <div class="anagrafica" id="anagrafica">
+                <label for="nome">Nome</label>
+                <input id="nome" type="text" placeholder="Inserisci il tuo nome">
+                <label for="cognome">Cognome</label>
+                <input id="cognome" type="text" placeholder="Inserisci il tuo cognome">
+                <label for="eta">Età</label>
+                <input id="eta" type="number" placeholder="Inserisci la tua età">
+                <label for="altezza">Altezza</label>
+                <input id="altezza" type="number" placeholder="Inserisci la tua altezza">
+                <label for="peso-iniziale">Peso iniziale</label>
+                <input id="peso-iniziale" type="number" step="0.1" placeholder="Inserisci il tuo peso di partenza">
+            </div>
+
+            <div class="dati-inseriti" id="dati-inseriti">
+                <div class="bottoni-tabella" id="bottoni-tabella">
+                    <button id="aggiungi-dato">Aggiungi peso</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Giorno</th>
+                            <th>Peso (kg)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <!-- Le righe le crea diario.js -->
+                    <tbody id="righe-pesate"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grafico">
+            <canvas id="grafico-peso"></canvas>
+        </div>
+    </div>
+
+    <dialog class="modal-peso" id="modal-peso">
+        <h2>Nuovi dati</h2>
+        <label for="giorno">Giorno</label>
+        <input id="giorno" type="date">
+        <label for="peso">Peso</label>
+        <input id="peso" type="number" step="0.1" placeholder="Inserisci il nuovo peso">
+        <button id="salva-dato">Salva peso</button>
+        <button id="chiudi-modal">Chiudi</button>
+    </dialog>
+</body>
+
+</html>

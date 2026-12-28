@@ -1,0 +1,191 @@
+/* Regole generali per tutta la pagina */
+
+:root {
+    --sfondo: linear-gradient(90deg, #605dff, #ec4899, #f59e0b);
+    --bordi: rgb(246, 231, 231);
+    --testi: rgb(195, 192, 192);
+    --sfondo-din: rgb(66, 56, 56);
+}
+
+/* Pagina principale */
+
+body {
+    background: var(--sfondo);
+    color: var(--testi);
+}
+
+
+/* Schermata Home*/
+
+.schermata-home {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* spazio della testata */
+
+.testata {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.anamnesi {
+    display: flex;
+    gap: 10px;
+    color: rgb(76, 75, 75);
+    text-decoration: none;
+}
+
+
+
+.anamnesi p:hover,
+.anamnesi a:hover {
+    background: var(--sfondo-din);
+    color: var(--testi);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.anamnesi a {
+    text-decoration: none;
+
+}
+
+
+
+
+/* Barra per la navigazione */
+
+.navigazione {
+    display: flex;
+    gap: 20px;
+    border: 1px solid var(--bordi);
+    border-radius: 10px;
+    padding: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px;
+}
+
+.navigazione p:hover {
+    background: var(--sfondo-din);
+    border: none;
+    border-radius: 10px;
+    padding: 2px;
+}
+
+
+
+.oggi {
+    border: 1px solid var(--bordi);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 10px;
+}
+
+
+/* Spazio dove parte l'anamnesi */
+
+h1 {
+    text-align: center;
+}
+
+.schermata-principale {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Parte superiore */
+
+.parte-superiore {
+    display: flex;
+}
+
+.anagrafica {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+.anagrafica input {
+    padding: 10px;
+    border: 1px solid var(--bordi);
+    border-radius: 10px;
+}
+
+/* Spazio tabella */
+
+.dati-inseriti{
+    display:flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+    padding: 10px;
+}
+
+.bottoni-tabella {
+    text-align: center;
+}
+
+.dati-inseriti button {
+    background: none;
+    border: 1px solid var(--bordi);
+    border-radius: 10px;
+    padding: 10px;
+
+
+}
+
+table {
+    margin: 0 auto;
+}
+
+td,
+th {
+    padding: 8px 24px;
+    text-align: center;
+}
+
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-peso input,
+.modal-peso button {
+    padding: 10px;
+    border: 1px solid var(--testi);
+    border-radius: 10px;
+}
+
+.modal-peso {
+    text-align: center;
+}
+
+
+/* Spazio per il futuro grafico */
+
+
+.grafico {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+}
