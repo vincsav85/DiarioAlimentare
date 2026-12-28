@@ -1,0 +1,66 @@
+// creo la funzione che al click legge i campi e li inserisce in delle variabili.
+// i dati vengono inseriti in un array e ordinati per data, poi vengono create le righe in base alla giornata
+// l'array viene salvato nel localStorage in modo da salvare il tutto
+// compare un'ultima colonna che contiene il pulsante elimina misure
+// aggiorno la tabella. 
+
+const misure=[]
+
+const formDati=document.getElementById("inserimento");
+
+formDati.addEventListener("submit", function (e){
+    e.preventDefault();
+
+    const data=document.getElementById("data").value;
+    const petto=Number(document.getElementById("petto").value);
+    const vita=Number(document.getElementById("vita").value);
+    const fianchi=Number(document.getElementById("fianchi").value);
+    const bicipite=Number(document.getElementById("bicipite").value);
+    const coscia=Number(document.getElementById("coscia").value);
+    
+    const schedaGiornata={data: data, petto: petto, vita: vita, fianchi: fianchi, bicipite: bicipite, coscia: coscia};
+    misure.push(schedaGiornata);
+
+    aggiornaTabella();
+
+})
+
+
+const tabella=document.getElementById("giorno-misura");
+
+function aggiornaTabella(){
+    tabella.innerHTML= "";
+
+    misure.forEach(function (misura){
+        const riga=document.createElement("tr");
+
+        const cellaData=document.createElement("td");
+        cellaData.textContent= misura.data;
+        riga.append(cellaData);
+
+        const cellaPetto=document.createElement("td");
+        cellaPetto.textContent= misura.petto;
+        riga.append(cellaPetto);
+         
+        const cellaVita=document.createElement("td");
+        cellaVita.textContent= misura.vita;
+        riga.append(cellaVita);
+        
+        const cellaFianchi=document.createElement("td");
+        cellaFianchi.textContent= misura.fianchi;
+        riga.append(cellaFianchi);
+
+        const cellaBicipite=document.createElement("td");
+        cellaBicipite.textContent= misura.bicipite;
+        riga.append(cellaBicipite);
+
+        const cellaCoscia=document.createElement("td");
+        cellaCoscia.textContent= misura.coscia;
+        riga.append(cellaCoscia);
+
+        tabella.append(riga);
+    })
+}
+
+
+
