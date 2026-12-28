@@ -130,11 +130,23 @@ h1 {
     padding: 10px;
 }
 
-.bottoni-tabella {
-    text-align: center;
+.bottoni-tabella,
+.filtri {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
-.dati-inseriti button {
+/* display: flex annullerebbe hidden, quindi lo ripeto qui */
+.filtri[hidden] {
+    display: none;
+}
+
+.dati-inseriti button,
+.dati-inseriti select,
+.dati-inseriti input {
     background: none;
     border: 1px solid var(--bordi);
     border-radius: 10px;

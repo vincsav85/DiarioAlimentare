@@ -24,8 +24,8 @@
                 <input id="cognome" type="text" placeholder="Inserisci il tuo cognome">
                 <label for="eta">Età</label>
                 <input id="eta" type="number" placeholder="Inserisci la tua età">
-                <label for="altezza">Altezza</label>
-                <input id="altezza" type="number" placeholder="Inserisci la tua altezza">
+                <label for="altezza">Altezza (cm)</label>
+                <input id="altezza" type="number" placeholder="Es. 175">
                 <label for="peso-iniziale">Peso iniziale</label>
                 <input id="peso-iniziale" type="number" step="0.1" placeholder="Inserisci il tuo peso di partenza">
             </div>
@@ -33,6 +33,13 @@
             <div class="dati-inseriti" id="dati-inseriti">
                 <div class="bottoni-tabella" id="bottoni-tabella">
                     <button id="aggiungi-dato">Aggiungi peso</button>
+                    <div class="filtri" id="filtri">
+                        <select id="selettore-mese" aria-label="Mese da mostrare"></select>
+                        <label for="filtro-dal">Dal</label>
+                        <input id="filtro-dal" type="date">
+                        <label for="filtro-al">al</label>
+                        <input id="filtro-al" type="date">
+                    </div>
                 </div>
 
                 <table>
@@ -40,6 +47,8 @@
                         <tr>
                             <th>Giorno</th>
                             <th>Peso (kg)</th>
+                            <th>BMI</th>
+                            <th>Stato</th>
                             <th></th>
                         </tr>
                     </thead>
