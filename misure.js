@@ -4,7 +4,9 @@
 // compare un'ultima colonna che contiene il pulsante elimina misure
 // aggiorno la tabella. 
 
-const misure=[]
+
+
+const misure= JSON.parse(localStorage.getItem("tabella-misure")) || []; 
 
 const formDati=document.getElementById("inserimento");
 
@@ -22,6 +24,7 @@ formDati.addEventListener("submit", function (e){
     misure.push(schedaGiornata);
 
     aggiornaTabella();
+    salvaMisure();
 
 })
 
@@ -62,5 +65,11 @@ function aggiornaTabella(){
     })
 }
 
+
+function salvaMisure(){
+    localStorage.setItem("tabella-misure", JSON.stringify(misure))
+}
+
+aggiornaTabella();
 
 
