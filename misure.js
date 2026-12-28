@@ -31,10 +31,18 @@ formDati.addEventListener("submit", function (e) {
     aggiornaTabella();
     salvaMisure();
 
+    // svuoto i campi, pronti per la prossima giornata
+    formDati.reset();
+
 })
 
 
 const tabella = document.getElementById("giorno-misura");
+
+// Da "2027-01-15" a "15/01/2027"
+function formattaData(giorno) {
+    return giorno.split("-").reverse().join("/");
+}
 
 function aggiornaTabella() {
     tabella.innerHTML = "";
@@ -43,7 +51,7 @@ function aggiornaTabella() {
         const riga = document.createElement("tr");
 
         const cellaData = document.createElement("td");
-        cellaData.textContent = misura.data;
+        cellaData.textContent = formattaData(misura.data);
         riga.append(cellaData);
 
         const cellaPetto = document.createElement("td");
