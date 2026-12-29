@@ -1,1 +1,29 @@
-let schedaAlimento={id: id, nome: "nome", categoria: "categoria", energia: energia, carboidrati: carboidrati, proteine: proteine, grassi: grassi, zuccheri: zuccheri, fibre: fibre, sale: sale}
+let schedaAlimento = catalogo.find(alimento=> alimento.id === 1535);
+
+let quantitaVoluta = 150
+
+function calcoloTotale(valore, quantita) {
+    return (valore / 100) * quantita;
+}
+
+let calcoloProteine = calcoloTotale(schedaAlimento.proteine, quantitaVoluta);
+console.log(calcoloProteine);
+
+let calcoloCarbo = calcoloTotale(schedaAlimento.carboidrati, quantitaVoluta);
+console.log(calcoloCarbo);
+
+let calcoloEnergia = calcoloTotale(schedaAlimento.energia, quantitaVoluta);
+console.log(calcoloEnergia);
+
+let calcoloGrassi = calcoloTotale(schedaAlimento.grassi, quantitaVoluta);
+console.log(calcoloGrassi);
+
+let calcoloZuccheri = calcoloTotale(schedaAlimento.zuccheri, quantitaVoluta);
+console.log(calcoloZuccheri);
+
+let calcoloFibre = calcoloTotale(schedaAlimento.fibre, quantitaVoluta);
+console.log(calcoloFibre);
+
+let calcoloSale = calcoloTotale(schedaAlimento.sale, quantitaVoluta);
+console.log(calcoloSale);
+
