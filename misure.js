@@ -6,12 +6,14 @@
 
 
 
-const misure = JSON.parse(localStorage.getItem("tabella-misure")) || [];
+let misure = JSON.parse(localStorage.getItem("tabella-misure")) || [];
 
 const formDati = document.getElementById("inserimento");
 
 formDati.addEventListener("submit", function (e) {
     e.preventDefault();
+
+
 
     const data = document.getElementById("data").value;
     const petto = Number(document.getElementById("petto").value);
@@ -21,6 +23,16 @@ formDati.addEventListener("submit", function (e) {
     const coscia = Number(document.getElementById("coscia").value);
 
     const schedaGiornata = { data: data, petto: petto, vita: vita, fianchi: fianchi, bicipite: bicipite, coscia: coscia };
+
+    const esistente=misure.some(function (misura){
+        return misura.data === data;
+    })
+
+    if (esistente){
+        alert("Data già registrata")
+        return
+    }
+
     misure.push(schedaGiornata);
 
     misure.sort(function (a, b) {
