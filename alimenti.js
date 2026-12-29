@@ -1,0 +1,1 @@
+let schedaAlimento={id: id, nome: "nome", categoria: "categoria", energia: energia, carboidrati: carboidrati, proteine: proteine, grassi: grassi, zuccheri: zuccheri, fibre: fibre, sale: sale}
