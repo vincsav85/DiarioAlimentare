@@ -6,6 +6,15 @@ function calcoloTotale(valore, quantita) {
     return (valore / 100) * quantita;
 }
 
+let diario = []
+
+let pizzaMargherita = {data: "2026-12-29", pasto: "pranzo", idAlimento: 1535, quantita: 150};
+let pollo = {data: "2026-12-29", pasto: "cena", idAlimento: 22, quantita: 300}
+
+diario.push(pizzaMargherita);
+diario.push(pollo);
+console.log(diario);
+
 let calcoloProteine = calcoloTotale(schedaAlimento.proteine, quantitaVoluta);
 console.log(calcoloProteine);
 
