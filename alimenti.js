@@ -1,8 +1,12 @@
-let schedaAlimento = catalogo.find(alimento => alimento.id === 1535);
-
-let quantitaVoluta = 150
+let totKcalGiorno = 1450;
 
 let calorieTot = 0;
+let carboTot = 0;
+let proteTot = 0;
+let grassiTot = 0;
+
+
+
 
 function calcoloTotale(valore, quantita) {
     return (valore / 100) * quantita;
@@ -12,43 +16,30 @@ let diario = []
 
 let pizzaMargherita = { data: "2026-12-29", pasto: "pranzo", idAlimento: 1535, quantita: 150 };
 let pollo = { data: "2026-12-29", pasto: "cena", idAlimento: 22, quantita: 300 }
+let mela = { data: "2026-12-29", pasto: "spuntino", idAlimento: 378, quantita : 100}
 
 diario.push(pizzaMargherita);
 diario.push(pollo);
+diario.push(mela);
 
 diario.forEach(riga => {
     let alimentoTrovato = catalogo.find(trovato => trovato.id === riga.idAlimento);
-    console.log(alimentoTrovato);
     let risultato = calcoloTotale(alimentoTrovato.energia, riga.quantita);
+    let risultatoCarbo = calcoloTotale(alimentoTrovato.carboidrati, riga.quantita);
+    let risultatoProte= calcoloTotale(alimentoTrovato.proteine, riga.quantita);
+    let risultatoGras= calcoloTotale (alimentoTrovato.grassi, riga.quantita);
+
     calorieTot = calorieTot + risultato;
-    console.log(risultato);
-    console.log(calorieTot);
-    
+    carboTot = carboTot + risultatoCarbo;
+    proteTot = proteTot + risultatoProte;
+    grassiTot = grassiTot + risultatoGras;
+
 });
 
-
-
-
-console.log(diario);
-
-let calcoloProteine = calcoloTotale(schedaAlimento.proteine, quantitaVoluta);
-console.log(calcoloProteine);
-
-let calcoloCarbo = calcoloTotale(schedaAlimento.carboidrati, quantitaVoluta);
-console.log(calcoloCarbo);
-
-let calcoloEnergia = calcoloTotale(schedaAlimento.energia, quantitaVoluta);
-console.log(calcoloEnergia);
-
-let calcoloGrassi = calcoloTotale(schedaAlimento.grassi, quantitaVoluta);
-console.log(calcoloGrassi);
-
-let calcoloZuccheri = calcoloTotale(schedaAlimento.zuccheri, quantitaVoluta);
-console.log(calcoloZuccheri);
-
-let calcoloFibre = calcoloTotale(schedaAlimento.fibre, quantitaVoluta);
-console.log(calcoloFibre);
-
-let calcoloSale = calcoloTotale(schedaAlimento.sale, quantitaVoluta);
-console.log(calcoloSale);
-
+let calorieRimanenti = totKcalGiorno - calorieTot; 
+console.log("Kcal giornaliere " + totKcalGiorno);
+console.log("Totale Kcal mangiate " + calorieTot);
+console.log("Calorie rimanenti " + calorieRimanenti);
+console.log("Totale carboidrati giornalieri " + carboTot);
+console.log("Totale proteine giornaliere " + proteTot);
+console.log("Totale grassi griornalieri " + grassiTot);
