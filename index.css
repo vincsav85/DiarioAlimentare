@@ -258,8 +258,11 @@ dialog::backdrop {
 
 /* Spazio per la pagina delle ricette e degli alimenti */
 
+/* Lato sinistro */
+
 .pagina{
     display:flex;
+    gap:10px;
 }
 
 .titoli{
@@ -270,34 +273,47 @@ dialog::backdrop {
     border:1px solid var(--bordi);
     border-radius: 10px;
     color: white;
-    background: black;
+    background: var(--testi);
 }
 
 .titoli h2{
     font-size:14px;
 }
 
-.ricerca{
+.ricerca, .la-tua-ricetta{
     background: white;
     border: 1px solid var(--bordi);
     border-radius:10px;
     margin-top: 10px;
+    flex:1;
 }
 
-.ricerca h3{
+.ricerca h3, .la-tua-ricetta h3{
     padding:10px;
 }
 
-.inserimento-articolo{
+.inserimento-articolo, .ricetta{
     display:flex;
-    flex:1;
     flex-direction:column;
     padding: 10px;
     gap:10px;
 }
 
-.inserimento-articolo input{
+.inserimento-articolo input, .ricetta input{
     border: 1px solid var(--bordi-campi);
     border-radius:10px;
     padding: 10px;
 }
+
+/* Lato destro */
+
+.la-tua-ricetta button{
+    background: none;
+    border: 1px solid var(--bordi-campi);
+    border-radius: 10px;
+    padding: 10px;
+    align-self: flex-end;
+}
+
+
+
