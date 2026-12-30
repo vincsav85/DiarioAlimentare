@@ -237,8 +237,8 @@ const grafico = new Chart(document.getElementById("grafico-peso"), {
         datasets: [{
             label: "Peso (kg)",
             data: [],
-            borderColor: "white",
-            backgroundColor: "white",
+            borderColor: "#b3400f",
+            backgroundColor: "#b3400f",
             yAxisID: "y"
         }, {
             label: "BMI",
@@ -250,9 +250,9 @@ const grafico = new Chart(document.getElementById("grafico-peso"), {
         }]
     },
     options: {
-        color: "white",
+        color: "#b3400f",
         scales: {
-            x: { ticks: { color: "white" } },
+            x: { ticks: { color: "#b3400f" } },
             // Due fasce una sopra l'altra: BMI e peso scendono insieme,
             // sullo stesso spazio le linee si coprirebbero
             y: {
@@ -260,8 +260,8 @@ const grafico = new Chart(document.getElementById("grafico-peso"), {
                 stack: "assi",
                 stackWeight: 2,
                 offset: true,
-                ticks: { color: "white" },
-                title: { display: true, text: "Peso (kg)", color: "white" }
+                ticks: { color: "#b3400f" },
+                title: { display: true, text: "Peso (kg)", color: "#b3400f" }
             },
             yBMI: {
                 position: "left",

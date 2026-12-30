@@ -1,13 +1,19 @@
 /* Regole generali per tutta la pagina */
 
 :root {
-    --sfondo: linear-gradient(90deg, #605dff, #ec4899, #f59e0b);
-    --bordi: rgb(246, 231, 231);
-    --testi: rgb(195, 192, 192);
-    --sfondo-din: rgb(66, 56, 56);
+    --sfondo: linear-gradient(170deg, #fff8ef, #fbd9b8);
+    --bordi: #ecd2b8;
+    --bordi-campi: #a06a4c;
+    --testi: #3b1d0f;
+    --sfondo-din: #f7c79e;
 }
 
 /* Pagina principale */
+
+/* Lo sfondo copre tutto lo schermo anche nelle pagine corte */
+html {
+    min-height: 100%;
+}
 
 body {
     background: var(--sfondo);
@@ -117,7 +123,7 @@ h1 {
 
 .anagrafica input {
     padding: 10px;
-    border: 1px solid var(--bordi);
+    border: 1px solid var(--bordi-campi);
     border-radius: 10px;
 }
 
@@ -149,7 +155,7 @@ h1 {
 .dati-inseriti select,
 .dati-inseriti input {
     background: none;
-    border: 1px solid var(--bordi);
+    border: 1px solid var(--bordi-campi);
     border-radius: 10px;
     padding: 10px;
 
@@ -231,13 +237,13 @@ dialog::backdrop {
 
 .inserimento-misure input{
     padding: 10px;
-    border:1px solid var(--bordi);
+    border:1px solid var(--bordi-campi);
     border-radius: 10px;
 }
 
 .inserisci-misura{
     background: none;
-    border: 1px solid var(--bordi);
+    border: 1px solid var(--bordi-campi);
     border-radius: 10px;
     padding: 10px;
 
@@ -252,10 +258,46 @@ dialog::backdrop {
 
 /* Spazio per la pagina delle ricette e degli alimenti */
 
-.titoli{
-    text-align: center;
+.pagina{
+    display:flex;
 }
 
-h2{
+.titoli{
+    display:flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border:1px solid var(--bordi);
+    border-radius: 10px;
+    color: white;
+    background: black;
+}
+
+.titoli h2{
     font-size:14px;
+}
+
+.ricerca{
+    background: white;
+    border: 1px solid var(--bordi);
+    border-radius:10px;
+    margin-top: 10px;
+}
+
+.ricerca h3{
+    padding:10px;
+}
+
+.inserimento-articolo{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    padding: 10px;
+    gap:10px;
+}
+
+.inserimento-articolo input{
+    border: 1px solid var(--bordi-campi);
+    border-radius:10px;
+    padding: 10px;
 }
